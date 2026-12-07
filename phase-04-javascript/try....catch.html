@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try Catch to handle error</title>
+</head>
+<body>
+
+    <h2>vcvkbkbk</h2>
+
+    <button onclick="checkAge()">Check Age</button>
+
+    <script>
+        function checkAge() {
+
+            try {
+                // User er kach theke age input nicchi
+                let age = prompt("Enter your age:");
+
+                // Input check 
+                if (age === null || age.trim() === "") {
+                    throw new Error("Please enter your age!");
+                }
+
+                // String theke number e convert korchi
+                age = Number(age);
+
+                // Number valid kina check korchi
+                if (isNaN(age)) {
+                    throw new Error("Age must be a number!");
+                }
+
+                // User adult kina check korchi
+                if (age >= 18) {
+                    alert("You are an adult!");
+                } else {
+                    alert("You are under 18!");
+                }
+
+            } 
+            catch (error) {
+                // Error hole ekhane ashbe
+                alert(error.message);
+                console.log(error.stack);
+
+            } 
+            finally {
+                // Error hok ba na hok, eta execute hobei last e, to clear console
+                console.log("Age checking finished!");
+
+            }
+        }
+    </script>
+
+</body>
+</html>
