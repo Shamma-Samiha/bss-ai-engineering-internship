@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Traversal Practice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border: 1px solid gray;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+
+        .highlight {
+            background-color: lightyellow;
+            border: 2px solid orange;
+        }
+
+        button {
+            margin: 5px 0;
+            padding: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container" class="card">
+
+        <h2>DOM Practice</h2>
+
+        <p id="first">First Paragraph</p>
+
+        <p id="second">Second Paragraph</p>
+
+        <p id="third">Third Paragraph</p>
+
+        <button id="childBtn">Select First Child</button>
+
+        <button id="parentBtn">Select Parent</button>
+
+        <button id="siblingBtn">Select Siblings</button>
+
+        <button id="styleBtn">Change Style</button>
+
+        <button id="classBtn">Toggle Highlight</button>
+
+    </div>
+
+    <script>
+        // Main container select korchi
+        const container = document.getElementById("container");
+
+        // Second paragraph select korchi
+        const second = document.getElementById("second");
+
+        // Button gulo select korchi
+        const childBtn = document.getElementById("childBtn");
+        const parentBtn = document.getElementById("parentBtn");
+        const siblingBtn = document.getElementById("siblingBtn");
+        const styleBtn = document.getElementById("styleBtn");
+        const classBtn = document.getElementById("classBtn");
+
+
+        // 1. First child element select korbo
+        childBtn.addEventListener("click", function () {
+
+            // Container er first element holo h2
+            const firstChild = container.firstElementChild;
+
+            // Text change korchi
+            firstChild.textContent = "Updated Heading!";
+        });
+
+
+        // 2. Parent select korbo
+        parentBtn.addEventListener("click", function () {
+
+            // Second paragraph er parent holo container
+            const parent = second.parentElement;
+
+            // Parent er border color change korchi
+            parent.style.borderColor = "blue";
+        });
+
+
+        // 3. Sibling elements select korbo
+        siblingBtn.addEventListener("click", function () {
+
+            // Second er previous sibling holo first paragraph
+            const previous = second.previousElementSibling;
+
+            // Second er next sibling holo third paragraph
+            const next = second.nextElementSibling;
+
+            previous.style.color = "red";
+
+            next.style.color = "green";
+        });
+
+
+        // 4. Direct inline styling
+        styleBtn.addEventListener("click", function () {
+
+            // Second paragraph er font size change korchi
+            second.style.fontSize = "24px";
+
+            // Background color change korchi
+            second.style.backgroundColor = "lightblue";
+        });
+
+
+        // 5. ClassList toggle
+        classBtn.addEventListener("click", function () {
+
+            // Highlight class thakle remove hobe
+            // Na thakle add hobe
+            container.classList.toggle("highlight");
+        });
+
+
+        // 6. Query method
+        const heading = container.querySelector("h2");
+
+        console.log("Heading:", heading);
+
+
+        // 7. Children property
+        console.log("All children:", container.children);
+
+
+        // 8. Child nodes
+        console.log("All child nodes:", container.childNodes);
+
+
+        // 9. Closest method
+        console.log("Closest card:", second.closest(".card"));
+
+
+    </script>
+
+</body>
+</html>
