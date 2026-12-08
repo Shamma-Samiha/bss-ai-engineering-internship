@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation Practice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>DOM Manipulation Practice</h2>
+
+    <ul id="itemList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+    <button id="addBtn">Append Item</button>
+    <button id="prependBtn">Prepend Item</button>
+    <button id="cloneBtn">Clone First Item</button>
+    <button id="replaceBtn">Replace First Item</button>
+    <button id="removeBtn">Remove Last Item</button>
+
+    <p id="liveCount"></p>
+    <p id="staticCount"></p>
+
+    <button id="refreshBtn">Refresh Static Count</button>
+
+    <script>
+        // HTML theke list select korchi
+        const list = document.getElementById("itemList");
+
+        // Button gulo select korchi
+        const addBtn = document.getElementById("addBtn");
+        const prependBtn = document.getElementById("prependBtn");
+        const cloneBtn = document.getElementById("cloneBtn");
+        const replaceBtn = document.getElementById("replaceBtn");
+        const removeBtn = document.getElementById("removeBtn");
+        const refreshBtn = document.getElementById("refreshBtn");
+
+        // Count show korar paragraph select korchi
+        const liveCount = document.getElementById("liveCount");
+        const staticCount = document.getElementById("staticCount");
+
+        // Live HTMLCollection nicchi
+        const liveItems = list.children;
+
+        // Static NodeList nicchi
+        let staticItems = list.querySelectorAll("li");
+
+        // Notun item number track korar jonno
+        let itemNumber = 3;
+
+        // Count update korar function
+        function updateCount() {
+            liveCount.textContent =
+                "Live Count: " + liveItems.length;
+
+            staticCount.textContent =
+                "Static Count: " + staticItems.length;
+        }
+
+        updateCount();
+
+
+        // 1. Append Item
+        addBtn.addEventListener("click", function () {
+
+            // Notun li create korchi
+            const li = document.createElement("li");
+
+            // Notun item-er text set korchi
+            li.textContent = "Item " + itemNumber;
+
+            // List-er last-e add korchi
+            list.appendChild(li);
+
+            // Next item number baracchi
+            itemNumber++;
+
+            updateCount();
+        });
+
+
+        // 2. Prepend Item
+        prependBtn.addEventListener("click", function () {
+
+            const li = document.createElement("li");
+
+            li.textContent = "Item " + itemNumber;
+
+            // List-er shurute insert korchi
+            list.prepend(li);
+
+            itemNumber++;
+
+            updateCount();
+        });
+
+
+        // 3. Clone First Item
+        cloneBtn.addEventListener("click", function () {
+
+            // List empty kina check korchi
+            if (list.firstElementChild) {
+
+                // First li-er deep copy create korchi
+                const copy =
+                    list.firstElementChild.cloneNode(true);
+
+                // Clone-ke list-er sheshe add korchi
+                list.append(copy);
+
+                updateCount();
+            }
+        });
+
+
+        // 4. Replace First Item
+        replaceBtn.addEventListener("click", function () {
+
+            if (list.firstElementChild) {
+
+                // Replacement li create korchi
+                const newLi = document.createElement("li");
+
+                newLi.textContent = "Replaced Item";
+
+                // First li-ke new li diye replace korchi
+                list.firstElementChild.replaceWith(newLi);
+
+                updateCount();
+            }
+        });
+
+
+        // 5. Remove Last Item
+        removeBtn.addEventListener("click", function () {
+
+            if (list.lastElementChild) {
+
+                // Last item remove korchi
+                list.lastElementChild.remove();
+
+                updateCount();
+            }
+        });
+
+
+        // 6. Static NodeList refresh
+        refreshBtn.addEventListener("click", function () {
+
+            // Abar query kore updated NodeList nicchi
+            staticItems = list.querySelectorAll("li");
+
+            updateCount();
+        });
+
+    </script>
+
+</body>
+</html>
