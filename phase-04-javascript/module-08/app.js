@@ -62,7 +62,6 @@ console.log(personData[0]);*/
  console.log(testResults.indexOf(1.5));
 
  console.log(testResults.includes(10.99));
- console.log(testResults.indexOf(10.99) !== -1);
 
  const personData = [{ name: 'Max' }, { name: 'Manuel' }];
  console.log(personData.indexOf({ name: 'Manuel' }));
@@ -84,18 +83,55 @@ console.log(personData[0]);*/
 
 
 
-const prices = [10.99, 5.99, 3.99, 6.59];
-const tax = 0.19;
-const taxAdjustedPrices = [];
 
-// for (const price of prices) {
-//   taxAdjustedPrices.push(price * (1 + tax));
-// }
 
-prices.forEach((price, idx, prices) => {
-  const priceObj = { index: idx, taxAdjPrice: price * (1 + tax) };
-  taxAdjustedPrices.push(priceObj);
+// Easier to understand foreach
+/*const prices = [100, 200, 50];
+let total = 0;
+
+prices.forEach((price) => {
+  total += price;
 });
 
-console.log(taxAdjustedPrices);
+console.log(total);*/
+
+// map() , sort(), filter(), reduce()
+
+const prices = [10.99, 5.99, 3.99, 6.59];
+const tax = 0.19;
+
+const taxAdjustedPrices = prices.map((price, idx, prices) => {
+  const priceObj = { index: idx, taxAdjPrice: price * (1 + tax) };
+  return priceObj;
+});
+
+// console.log(prices, taxAdjustedPrices);
+
+
+const sortedPrices = prices.sort((a, b) => {
+  if (a > b) {
+    return 1;
+  } else if (a === b) {
+    return 0;
+  } else {
+    return -1;
+  }
+});
+console.log(sortedPrices.reverse());
+console.log(sortedPrices);
+
+
+// filter()
+const filteredArray = prices.filter(p => p > 6);
+
+console.log(filteredArray);
+
+
+
+// reduce()
+const sum = prices.reduce((prevValue, curValue) => prevValue + curValue, 0);
+
+console.log(sum);
+
+
 
