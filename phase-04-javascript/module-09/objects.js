@@ -1,198 +1,94 @@
 const addMovieBtn = document.getElementById('add-movie-btn');
-const searchBtn = dpcument.getElementById('search-btn');
+const searchBtn = document.getElementById('search-btn');
 
-const movies= [];
+const movies = [];
+
 
 // To show added movies on page
 
-const renderMovies = () => {
-
+const renderMovies = (filter = '') => {
   const movieList = document.getElementById('movie-list');
 
   if (movies.length === 0) {
     movieList.classList.remove('visible');
-  }
+    return;
+  } 
   else {
     movieList.classList.add('visible');
   }
+  movieList.innerHTML = '';
 
-  movieList.innerHTML = ''; // will clear existing movie
 
-  movies.forEach((movie) => {
+
+  // To search movies first koyelta alphabet diye j ki ki movie ache
+
+  const filteredMovies = !filter
+    ? movies
+    : movies.filter(movie => movie.info.title.includes(filter));
+
+  filteredMovies.forEach(movie => {
     const movieEl = document.createElement('li');
-    movieEl.textContent = movie.info.title;
+    const { info, ...otherProps } = movie;
+    console.log(otherProps);
+
+
+    // const { title: movieTitle } = info;
+    let { getFormattedTitle } = movie;
+    // getFormattedTitle = getFormattedTitle.bind(movie);
+    let text = getFormattedTitle.apply(movie) + ' - ';
+
+    for (const key in info) {
+
+      if (key !== 'title') {
+        text = text + `${key}: ${info[key]}`;
+      }
+    }
+
+    movieEl.textContent = text;
     movieList.append(movieEl);
 
   });
-
-
 };
-
 
 
 // function to add movie
 
 const addMovieHandler = () => {
-
-  const title= document.getElementById('title').value; // ekhane value input niye stor korbe karone .value nilam.
+  const title = document.getElementById('title').value;
   const extraName = document.getElementById('extra-name').value;
   const extraValue = document.getElementById('extra-value').value;
 
-  if (title.trim() === '' || extraName.trim() === '' || extraValue.trim() === '') {
+  if (
+    title.trim() === '' ||
+    extraName.trim() === '' ||
+    extraValue.trim() === ''
+  ) {
     return;
   }
 
   const newMovie = {
     info: {
-      title: title,
+      title,
       [extraName]: extraValue
     },
-    id: Math.random()
-
+    id: Math.random().toString(),
+    getFormattedTitle() {
+      console.log(this);
+      return this.info.title.toUpperCase();
+    }
   };
 
   movies.push(newMovie);
   renderMovies();
+};
 
+
+
+const searchMovieHandler = () => {
+  console.log(this);
+  const filterTerm = document.getElementById('filter-title').value;
+  renderMovies(filterTerm);
 };
 
 addMovieBtn.addEventListener('click', addMovieHandler);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*const userKeyname = 'Level';
-
-const person = {
-  'first name': 'Max',
-  'last name': 'Squichtz',
-  age: 30,
-  [userKeyname]: 'Tomato',  // meaning- Level: 'Tomato',
-  hobbies: ['Sports', 'Cooking'],
-  greet: function() {
-    alert('Hi there!');
-  },
-  1.5: 'Hi'
-};
-
-
-// Adding new property & deleting 
-
-delete person.age;
-
-person.isAdmin = true;
-
-console.log (person);
-
-// ................
-
-const keyName = 'first name';
-console.log (person[keyName]); 
-
-console.log (person['last name']);
-console.log (person)[1.5];*/
-
+searchBtn.addEventListener('click', searchMovieHandler);
