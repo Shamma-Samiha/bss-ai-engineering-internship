@@ -101,7 +101,7 @@ console.log("Marks:", student1.getMarks());*/
 
 //---Normal vs Static Method----
 
-class Student {
+/* class Student {
     introduce() {
         console.log("I am a student");
     }
@@ -116,5 +116,60 @@ const s1 = new Student();
 s1.introduce();
 
 // Static method
-Student.schoolName();
+Student.schoolName(); */
 
+
+
+// Private
+
+class BankAccount {
+    #balance = 0;
+
+    deposit(amount) {
+        if (amount > 0) {
+            this.#balance += amount;
+        }
+    }
+
+    withdraw(amount) {
+        if (amount > 0 && amount <= this.#balance) {
+            this.#balance -= amount;
+        }
+    }
+
+    getBalance() {
+        return this.#balance;
+    }
+}
+
+const account = new BankAccount();
+
+account.deposit(5000);
+account.withdraw(2000);
+
+console.log(account.getBalance());
+
+
+
+
+// Getter & Setter
+
+/* class Product {
+    #price = 0;
+
+    get price() {
+        return this.#price;
+    }
+
+    set price(value) {
+        if (value > 0) {
+            this.#price = value;
+        }
+    }
+}
+
+const product = new Product();
+
+product.price = 5000;
+
+console.log(product.price); */
