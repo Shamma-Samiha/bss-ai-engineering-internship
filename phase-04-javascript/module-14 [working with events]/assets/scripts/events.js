@@ -32,10 +32,41 @@ const boundFn = buttonClickHandler.bind(this);
 const form = document.querySelector('form');
 
 form.addEventListener('submit', event => {
-  event.preventDefault();
+  event.preventDefault(); // Browser er preset default behavior k block kore
   console.log(event);  
 });
 
+// ................................................
+
+const div = document.querySelector('div');
+
+div.addEventListener('mouseenter', event => {
+  console.log('CLICKED DIV');
+  console.log(event);
+});
+
+button.addEventListener('click', function(event) {
+  event.stopPropagation();
+  console.log('CLICKED BUTTON');
+  console.log(event);
+  console.log (this); // 'this' points at the current target of this event
+});
+
+const listItems = document.querySelectorAll('li');
+const list = document.querySelector('ul');
+
+// listItems.forEach(listItem => { // pocha approach
+//   listItem.addEventListener('click', event => {
+//     event.target.classList.toggle('highlight');
+//   });
+// });
+
+list.addEventListener('click', event => {
+// event.target.classList.toggle('highlight');
+  event.target.closest('li').classList.toggle('highlight');
+// form.submit(); // list e click korle form submit hobe
+  button.click();
+});
 
 
 
