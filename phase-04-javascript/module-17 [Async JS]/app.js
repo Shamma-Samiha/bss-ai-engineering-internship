@@ -1,4 +1,51 @@
-const button = document.querySelector('button');
+// Promise
+
+const promise1 = new Promise ((resolve,reject) => { // creating promise
+
+  let completedPromise = true;
+
+  if (completedPromise) {
+    resolve("Completed promise 1");
+  }
+  else {
+    reject("Not completed promise 1");
+  }
+});
+
+
+promise1.then ((reponse) => {
+  console.log(res);
+})
+
+.catch(error => {
+  console.log(error.message);
+});
+
+console.log("End");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* const button = document.querySelector('button');
 const output = document.querySelector('p');
 
 
@@ -41,7 +88,7 @@ function trackUserHandler() {
   console.log('Getting position...');
 }
 
-button.addEventListener('click', trackUserHandler);
+button.addEventListener('click', trackUserHandler);*/
 
 
 
