@@ -13,7 +13,29 @@ const promise1 = new Promise ((resolve,reject) => { // creating promise
 });
 
 
-promise1.then ((reponse) => {
+const promise2 = new Promise ((resolve,reject) => { // creating promise
+
+  let completedPromise = true;
+
+  if (completedPromise) {
+    resolve("Completed promise 2");
+  }
+  else {
+    reject("Not completed promise 2");
+  }
+});
+
+// Promise Chainning
+
+Promise.all([promise1,promise2])
+.then((response) => console.log(response));
+
+
+// Promise.all([promise1,promise2])
+// .then(([response1,response2]) => console.log(response1,response2));
+
+
+/* promise1.then ((reponse) => {  // Using promise
   console.log(res);
 })
 
@@ -21,13 +43,27 @@ promise1.then ((reponse) => {
   console.log(error.message);
 });
 
-console.log("End");
+console.log("End"); */
 
 
+// using race()
 
+const promise3 = new Promise ((resolve,reject) => { // creating promise
 
+  setTimeout(() => {
+    resolve ("Completed promise3.");
+  },2000);
+});
 
+const promise4 = new Promise ((resolve,reject) => { // creating promise
 
+  setTimeout(() => {
+    resolve ("Completed promise4.");
+  },1000);
+});
+
+promise1.race ((reponse) => {  // age promise 4 show kore
+  console.log(res); });
 
 
 
