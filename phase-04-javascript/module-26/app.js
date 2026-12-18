@@ -56,11 +56,7 @@ const company = {
 };
 
 
-
-// Generator
-
-
-// let employee = company.next();
+// let employee = company.next(); // Problem wala part
 
 // while(!employee.done) {
 //   console.log(employee.value);
@@ -83,3 +79,23 @@ console.log([...company]);
 
 const persons = ['Max', 'Manu'];
 console.log(persons);
+
+
+
+// Reflect API
+
+const course = {
+  title: 'JavaScript - The Complete Guide'
+};
+
+
+Reflect.setPrototypeOf(course, {
+  toString() {
+    return this.title;
+  }
+
+});
+
+Reflect.deleteProperty(course, 'title');
+
+console.log(course);
